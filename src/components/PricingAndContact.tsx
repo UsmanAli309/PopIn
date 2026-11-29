@@ -212,25 +212,36 @@ export default function PricingAndContact() {
                 <p className="text-xs text-zinc-500">
                   Message Pop In directly on WhatsApp or send an email.
                 </p>
-                <div className="flex flex-col gap-2 pt-1">
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      `Hi Pop In, I'm interested in the ${selectedService} package.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
-                  >
-                    Chat on WhatsApp (+92 306 3006111)
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950"
-                  >
-                    {EMAIL}
-                  </a>
-                </div>
+               <div className="flex flex-col gap-2 pt-1">
+  <a
+    href={`https://wa.me/971504812100?text=${encodeURIComponent(
+      `Hi Pop In, I'm interested in the ${selectedService} package.`
+    )}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+  >
+    Chat on WhatsApp (+971 50 481 2100)
+    <ArrowUpRight className="h-3.5 w-3.5" />
+  </a>
+  <a
+    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      `Hi Pop In, I'm interested in the ${selectedService} package.`
+    )}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+  >
+    Chat on WhatsApp (+92 306 3006111)
+    <ArrowUpRight className="h-3.5 w-3.5" />
+  </a>
+  <a
+    href={`mailto:${EMAIL}`}
+    className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950"
+  >
+    {EMAIL}
+  </a>
+</div>
               </div>
             </Reveal>
 
