@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "Pop-In",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "Pop-In Web Development Agency",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Pop-In | Custom Web Development Agency",
     description:
       "Fast, conversion-focused Next.js websites, landing pages, and custom web applications built for measurable growth.",
-    images: ["/og-image.png"],
+   images: ["/og-image.png?v=2"],
   },
 };
 
