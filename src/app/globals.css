@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #09090b;
+}
+
+body {
+  background-color: #ffffff;
+  color: #09090b;
+  overflow-x: hidden;
+}
+
+.bg-subtle-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 76px 76px;
+}
+
+@keyframes wordSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.animate-word-swap {
+  animation: wordSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes marqueeHorizontal {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: marqueeHorizontal 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .animate-word-swap {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
