@@ -358,6 +358,37 @@ export default function PricingAndContact() {
                   </div>
                 </div>
 
+                <div>
+                  <span className="block text-xs font-medium text-zinc-700">
+                    Optional Add-Ons{" "}
+                    <span className="font-normal text-zinc-400">(optional)</span>
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {optionalAddOns.map((addOn) => {
+                      const isSelected = selectedAddOns.includes(addOn.name);
+                      return (
+                        <button
+                          key={addOn.name}
+                          type="button"
+                          onClick={() => toggleAddOn(addOn.name)}
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                            isSelected
+                              ? "bg-zinc-950 text-white"
+                              : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
+                          }`}
+                        >
+                          {isSelected ? (
+                            <Check className="h-3.5 w-3.5" />
+                          ) : (
+                            <Plus className="h-3.5 w-3.5" />
+                          )}
+                          {addOn.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
