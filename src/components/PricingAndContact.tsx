@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { ArrowUpRight, Check, Send } from "lucide-react";
+import { ArrowUpRight, Check, Plus, Send } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import {
   EMAIL,
@@ -13,45 +13,60 @@ const pricingTiers = [
   {
     name: "Starter Website",
     price: "Starting at $299",
-    subtitle: "Ideal for businesses needing a fast, credible web presence.",
+    subtitle:
+      "Ideal for startups and businesses needing a fast, credible web presence.",
     features: [
-      "Responsive landing page or multi-section site",
-      "Mobile-first speed & clean modern layout",
+      "Custom responsive landing page or single-page site",
+      "Mobile-first speed & clean modern UI",
       "Working contact form + WhatsApp integration",
       "On-page SEO & analytics setup",
     ],
     featured: false,
   },
   {
-    name: "Growth Funnel",
+    name: "Business Website",
     price: "Starting at $599",
     subtitle:
-      "Built for brands pairing a high-converting website with Meta ads.",
+      "Built for brands needing a complete multi-page website that converts visitors into clients.",
     features: [
-      "Custom conversion-focused website & funnel pages",
-      "Meta ad campaign & Pixel/CAPI event setup",
-      "Lead capture & instant WhatsApp routing",
-      "Post-launch speed & conversion optimization",
+      "Multi-page custom Next.js design & build",
+      "Smooth animations & high performance scores",
+      "Lead capture forms, CMS & instant WhatsApp routing",
+      "Technical SEO, Speed Insights & post-launch support",
     ],
     featured: true,
   },
   {
-    name: "Custom & Chatbot",
+    name: "Custom Web App",
     price: "Custom Quote",
     subtitle:
-      "Tailored builds combining web development, automation, and scaling.",
+      "Tailored full-stack web applications, dashboards, and interactive platforms.",
     features: [
-      "Custom multi-page architecture & interactive flows",
-      "Automated WhatsApp / web lead chatbot",
-      "Ongoing ad & conversion optimization",
+      "Custom architecture, authentication & database setup",
+      "API integrations, booking flows, or client portals",
+      "Scalable frontend & backend engineering",
       "Direct collaboration from Lahore worldwide",
     ],
     featured: false,
   },
 ];
 
+const optionalAddOns = [
+  {
+    name: "Meta Ad Funnels",
+    description:
+      "Ad campaign setup, Pixel/CAPI tracking & conversion optimization.",
+  },
+  {
+    name: "WhatsApp / Web Chatbot",
+    description:
+      "Automated 24/7 lead qualification and instant reply flows.",
+  },
+];
+
 export default function PricingAndContact() {
-  const [selectedService, setSelectedService] = useState("Growth Funnel");
+  const [selectedService, setSelectedService] = useState("Business Website");
+  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
@@ -66,6 +81,14 @@ export default function PricingAndContact() {
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: "smooth" });
     }
+  }
+
+  function toggleAddOn(addOnName: string) {
+    setSelectedAddOns((prev) =>
+      prev.includes(addOnName)
+        ? prev.filter((item) => item !== addOnName)
+        : [...prev, addOnName]
+    );
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -89,6 +112,8 @@ export default function PricingAndContact() {
           name,
           contact,
           selectedService,
+          addOns:
+            selectedAddOns.length > 0 ? selectedAddOns.join(", ") : "None",
           message,
           agency: "Pop In",
         }),
@@ -99,6 +124,7 @@ export default function PricingAndContact() {
         setName("");
         setContact("");
         setMessage("");
+        setSelectedAddOns([]);
       } else {
         setStatus("error");
       }
@@ -123,8 +149,8 @@ export default function PricingAndContact() {
               Clear starting points.
             </h2>
             <p className="mt-3 max-w-xl text-zinc-500">
-              Pick a starting tier to pre-fill your quote request—we tailor the
-              final scope to your exact goals and market.
+              Pick a web development tier to pre-fill your quote request—we
+              tailor the final scope to your exact goals and market.
             </p>
           </Reveal>
 
@@ -182,6 +208,49 @@ export default function PricingAndContact() {
               </Reveal>
             ))}
           </div>
+
+          {/* OPTIONAL ADD-ONS */}
+          <Reveal delay={240}>
+            <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50/60 p-6">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    Optional Add-Ons
+                  </p>
+                  <p className="mt-1 text-sm text-zinc-600">
+                    Need traffic or automation alongside your site? Bolt these
+                    onto any package.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {optionalAddOns.map((addOn) => {
+                    const isSelected = selectedAddOns.includes(addOn.name);
+                    return (
+                      <button
+                        key={addOn.name}
+                        type="button"
+                        onClick={() => toggleAddOn(addOn.name)}
+                        title={addOn.description}
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition ${
+                          isSelected
+                            ? "border-zinc-950 bg-zinc-950 text-white"
+                            : "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400"
+                        }`}
+                      >
+                        {isSelected ? (
+                          <Check className="h-3.5 w-3.5" />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" />
+                        )}
+                        {addOn.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -212,36 +281,36 @@ export default function PricingAndContact() {
                 <p className="text-xs text-zinc-500">
                   Message Pop In directly on WhatsApp or send an email.
                 </p>
-               <div className="flex flex-col gap-2 pt-1">
-  <a
-    href={`https://wa.me/971504812100?text=${encodeURIComponent(
-      `Hi Pop In, I'm interested in the ${selectedService} package.`
-    )}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
-  >
-    Chat on WhatsApp (+971 50 481 2100)
-    <ArrowUpRight className="h-3.5 w-3.5" />
-  </a>
-  <a
-    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      `Hi Pop In, I'm interested in the ${selectedService} package.`
-    )}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
-  >
-    Chat on WhatsApp (+92 306 3006111)
-    <ArrowUpRight className="h-3.5 w-3.5" />
-  </a>
-  <a
-    href={`mailto:${EMAIL}`}
-    className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950"
-  >
-    {EMAIL}
-  </a>
-</div>
+                <div className="flex flex-col gap-2 pt-1">
+                  <a
+                    href={`https://wa.me/971504812100?text=${encodeURIComponent(
+                      `Hi Pop In, I'm interested in the ${selectedService} package.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+                  >
+                    Chat on WhatsApp (+971 50 481 2100)
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                      `Hi Pop In, I'm interested in the ${selectedService} package.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-800"
+                  >
+                    Chat on WhatsApp (+92 306 3006111)
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950"
+                  >
+                    {EMAIL}
+                  </a>
+                </div>
               </div>
             </Reveal>
 
@@ -270,8 +339,8 @@ export default function PricingAndContact() {
                   <div className="mt-2 flex flex-wrap gap-2">
                     {[
                       "Starter Website",
-                      "Growth Funnel",
-                      "Custom & Chatbot",
+                      "Business Website",
+                      "Custom Web App",
                     ].map((pkg) => (
                       <button
                         key={pkg}
@@ -341,7 +410,7 @@ export default function PricingAndContact() {
                     name="message"
                     rows={4}
                     required
-                    placeholder="Tell us about your business, website goals, or Meta ad budget..."
+                    placeholder="Tell us about your business, website goals, or features you need..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
