@@ -302,7 +302,7 @@ export default function PricingAndContact() {
                       name="name"
                       type="text"
                       required
-                      placeholder="Your name"
+                      placeholder="Your Name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
@@ -321,7 +321,7 @@ export default function PricingAndContact() {
                       name="contact"
                       type="text"
                       required
-                      placeholder="you@example.com or +92 306..."
+                      placeholder="you@example.com or +971 50 481 2100"
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
