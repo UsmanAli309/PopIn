@@ -14,16 +14,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://popin.site"),
-  title: "Pop-In",
+  title: "Pop-In | Custom Web Development Agency",
   description:
-    "Pop In builds fast websites, Meta ad funnels, and lead chatbots that grow your revenue. Based in Lahore, serving clients worldwide.",
+    "Pop-In designs and builds fast, modern Next.js websites, landing pages, and custom web applications for growing businesses worldwide.",
   icons: {
     icon: "/icons.svg",
   },
   openGraph: {
-    title: "Pop-In | High-Converting Websites & Meta Ad Funnels",
+    title: "Pop-In | Custom Web Development Agency",
     description:
-      "Pop In builds fast websites, Meta ad funnels, and lead chatbots that grow your revenue. Based in Lahore, serving clients worldwide.",
+      "Fast, conversion-focused Next.js websites, landing pages, and custom web applications built for measurable growth.",
     url: "https://popin.site",
     siteName: "Pop-In",
     images: [
@@ -31,10 +31,17 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Pop-In Digital Agency",
+        alt: "Pop-In Web Development Agency",
       },
     ],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pop-In | Custom Web Development Agency",
+    description:
+      "Fast, conversion-focused Next.js websites, landing pages, and custom web applications built for measurable growth.",
+    images: ["/og-image.png"],
   },
 };
 
